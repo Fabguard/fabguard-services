@@ -14,6 +14,83 @@ export type Database = {
   }
   public: {
     Tables: {
+      booking_reminders: {
+        Row: {
+          auth_user_id: string | null
+          city: string | null
+          created_at: string
+          customer_email: string
+          customer_id: string | null
+          customer_name: string
+          id: string
+          last_sent_at: string | null
+          next_reminder_at: string
+          order_id: string | null
+          repeat_interval_days: number | null
+          service_id: number | null
+          service_name: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth_user_id?: string | null
+          city?: string | null
+          created_at?: string
+          customer_email: string
+          customer_id?: string | null
+          customer_name: string
+          id?: string
+          last_sent_at?: string | null
+          next_reminder_at: string
+          order_id?: string | null
+          repeat_interval_days?: number | null
+          service_id?: number | null
+          service_name: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          auth_user_id?: string | null
+          city?: string | null
+          created_at?: string
+          customer_email?: string
+          customer_id?: string | null
+          customer_name?: string
+          id?: string
+          last_sent_at?: string | null
+          next_reminder_at?: string
+          order_id?: string | null
+          repeat_interval_days?: number | null
+          service_id?: number | null
+          service_name?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_reminders_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "booking_reminders_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "booking_reminders_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_submissions: {
         Row: {
           created_at: string
@@ -149,6 +226,8 @@ export type Database = {
       customers: {
         Row: {
           address: string | null
+          auth_user_id: string | null
+          city: string | null
           created_at: string | null
           email: string
           id: string
@@ -159,6 +238,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           address?: string | null
+          auth_user_id?: string | null
+          city?: string | null
           created_at?: string | null
           email: string
           id?: string
@@ -168,6 +249,8 @@ export type Database = {
         }
         Update: {
           address?: string | null
+          auth_user_id?: string | null
+          city?: string | null
           created_at?: string | null
           email?: string
           id?: string
@@ -232,6 +315,7 @@ export type Database = {
           id: string
           order_id: string | null
           quantity: number
+          selected_items: string[]
           service_id: number | null
           total_price: number
           unit_price: number
@@ -242,6 +326,7 @@ export type Database = {
           id?: string
           order_id?: string | null
           quantity?: number
+          selected_items?: string[]
           service_id?: number | null
           total_price: number
           unit_price: number
@@ -251,6 +336,7 @@ export type Database = {
           id?: string
           order_id?: string | null
           quantity?: number
+          selected_items?: string[]
           service_id?: number | null
           total_price?: number
           unit_price?: number
@@ -274,6 +360,7 @@ export type Database = {
       }
       orders: {
         Row: {
+          city: string | null
           coupon_code: string | null
           created_at: string | null
           customer_id: string | null
@@ -288,6 +375,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          city?: string | null
           coupon_code?: string | null
           created_at?: string | null
           customer_id?: string | null
@@ -301,6 +389,7 @@ export type Database = {
           updated_at?: string | null
         }
         Update: {
+          city?: string | null
           coupon_code?: string | null
           created_at?: string | null
           customer_id?: string | null
@@ -336,6 +425,8 @@ export type Database = {
           skills: string
           status: string | null
           updated_at: string | null
+          verified_at: string | null
+          verified_by: string | null
         }
         ComputedFields: never
         Insert: {
@@ -350,6 +441,8 @@ export type Database = {
           skills: string
           status?: string | null
           updated_at?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
         }
         Update: {
           city?: string
@@ -363,8 +456,65 @@ export type Database = {
           skills?: string
           status?: string | null
           updated_at?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
         }
         Relationships: []
+      }
+      partner_service_rates: {
+        Row: {
+          city: string
+          created_at: string
+          estimated_rate: number
+          id: string
+          is_approved: boolean
+          registration_id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          service_id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          city: string
+          created_at?: string
+          estimated_rate: number
+          id?: string
+          is_approved?: boolean
+          registration_id: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          service_id: number
+          updated_at?: string
+        }
+        Update: {
+          city?: string
+          created_at?: string
+          estimated_rate?: number
+          id?: string
+          is_approved?: boolean
+          registration_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          service_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_service_rates_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "partner_registrations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_service_rates_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -393,6 +543,49 @@ export type Database = {
           updated_at?: string | null
         }
         Relationships: []
+      }
+      reminder_deliveries: {
+        Row: {
+          booking_reminder_id: string | null
+          created_at: string
+          customer_membership_id: string | null
+          id: string
+          reminder_date: string
+          reminder_kind: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_reminder_id?: string | null
+          created_at?: string
+          customer_membership_id?: string | null
+          id?: string
+          reminder_date: string
+          reminder_kind: string
+        }
+        Update: {
+          booking_reminder_id?: string | null
+          created_at?: string
+          customer_membership_id?: string | null
+          id?: string
+          reminder_date?: string
+          reminder_kind?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reminder_deliveries_booking_reminder_id_fkey"
+            columns: ["booking_reminder_id"]
+            isOneToOne: false
+            referencedRelation: "booking_reminders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reminder_deliveries_customer_membership_id_fkey"
+            columns: ["customer_membership_id"]
+            isOneToOne: false
+            referencedRelation: "customer_memberships"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       service_items: {
         Row: {
@@ -464,15 +657,43 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -599,6 +820,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
